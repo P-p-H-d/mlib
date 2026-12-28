@@ -991,12 +991,13 @@ M_P(void, m_str1ng, _replace_all_cstr_1lo2, m_string_t v, const char str1[], siz
   /* str1len < str2len so the string may need to be resized
     Worst case if when v is composed fully of str1 substrings.
     Needed size : v.size / str1len * str2len
+    with vlen % str2len which is <= (str2len-1) extra space needed for the non replaced characters.
    */
   size_t vlen = m_string_size(v);
-  size_t alloc = 1 + vlen / str1len * str2len;
+  size_t alloc = 1 + vlen / str1len * str2len + (str2len - 1);
   char *org = m_str1ng_fit2size M_R(v, alloc);
   char *src = org + vlen - 1;
-  char *end = org + m_string_capacity(v);
+  char *end = org + m_string_capacity(v) - 1;
   char *dst = end;
 
   // Go through all the characters of the string in reverse !

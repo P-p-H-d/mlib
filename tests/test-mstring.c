@@ -367,6 +367,11 @@ static void test0(void)
   string_replace_all(s1, s1, s2);
   assert( string_equal_str_p(s1, "WORLD"));
 
+  string_set_str(s1, "HELLO");
+  string_set_str(s2, "OH MY WORLD");
+  string_replace_all(s1, s1, s2);
+  assert( string_equal_str_p(s1, "OH MY WORLD"));
+
   string_set_str(s1, "HE");
   string_set_str(s2, "SHE");
   string_replace_all(s1, s1, s2);
@@ -376,6 +381,19 @@ static void test0(void)
   string_set_str(s2, "HE");
   string_replace_all(s1, s1, s2);
   assert( string_equal_str_p(s1, "HE"));
+
+  // Test Short string
+  string_t a;
+  string_init_set_str(a, "a");
+  string_replace_all_str(a, "a", "12");
+  assert (string_size (a) == 2);
+  assert (string_cmp_str (a, "12") == 0);
+
+  string_init_set_str(a, "aaaaa");
+  string_replace_all_str(a, "aa", "1234567");
+  assert (string_size (a) == 15);
+  assert (string_cmp_str (a, "a12345671234567") == 0);
+  string_clear(a);
 
   string_printf (s1, "");
   assert (string_cmp_str (s1, "") == 0);
