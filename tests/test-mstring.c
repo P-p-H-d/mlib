@@ -389,6 +389,11 @@ static void test0(void)
   assert (string_size (a) == 2);
   assert (string_cmp_str (a, "12") == 0);
 
+  string_init_set_str(a, "aaaa");
+  string_replace_all_str(a, "aa", "1234567");
+  assert (string_size (a) == 14);
+  assert (string_cmp_str (a, "12345671234567") == 0);
+
   string_init_set_str(a, "aaaaa");
   string_replace_all_str(a, "aa", "1234567");
   assert (string_size (a) == 15);
